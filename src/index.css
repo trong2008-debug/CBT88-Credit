@@ -1,0 +1,64 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-brand-blue: #0A192F;
+  --color-brand-gold: #D4AF37;
+  --color-brand-gold-light: #F4D03F;
+  --color-brand-navy: #112240;
+  --color-brand-slate: #8892B0;
+  --color-brand-white: #E6F1FF;
+  
+  --font-sans: "Inter", "Roboto", "Arial", sans-serif;
+  --font-display: "Inter", "Roboto", "Arial", sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-slate-50 text-brand-blue font-sans antialiased transition-colors duration-300 leading-relaxed tracking-tight;
+  }
+  
+  .dark body {
+    @apply bg-brand-blue text-brand-white;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply tracking-tighter;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/80 backdrop-blur-md border border-white/20 shadow-xl rounded-2xl;
+  }
+  
+  .dark .glass-card {
+    @apply bg-brand-navy/60 border-white/10;
+  }
+  
+  .btn-primary {
+    @apply px-6 py-3 bg-brand-blue text-white rounded-lg font-medium hover:bg-brand-navy transition-all active:scale-95 shadow-lg;
+  }
+  
+  .btn-gold {
+    @apply px-6 py-3 bg-brand-gold text-brand-blue rounded-lg font-semibold hover:bg-brand-gold-light transition-all active:scale-95 shadow-md;
+  }
+  
+  .section-padding {
+    @apply py-20 px-6 max-w-7xl mx-auto;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-brand-slate/30 rounded-full hover:bg-brand-slate/50;
+}
+
